@@ -1,0 +1,369 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Total nonnegativity for duals of UMEL-shellable posets --- An answer to the question of Coron, Ferroni and Li},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Whitney matrices of graded posets; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Total nonnegativity for duals of UMEL-shellable posets\\[4pt]
+\large An answer to the question of Coron, Ferroni and Li}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the first part of Coron, Ferroni and Li's Question~8.9
+(arXiv:2511.13819v2, \S8.2, p.~41) affirmatively by representing the dual
+Whitney matrix of a finite bounded graded UMEL-shellable poset by weighted paths.
+Monotone descent counts force paths with reversed endpoints to meet, so every
+minor is nonnegative. A greedy rule detects the positive minors. With a separate
+variable for each rank and label index, every minor has coefficients in $\{0,1\}$.
+Prefix sums describe the Newton polytope of each nonzero minor.
+For every positive integer $q$, each integer point of the $q$-fold dilation
+is a sum of $q$ exponent vectors.
+\end{abstract}
+
+\section{The question and the rank data}
+Coron, Ferroni and Li \cite[\S8.2, p.~41, Question~8.9]{CFL} ask,
+\lq\lq If $P$ is a UMEL-shellable poset, is $P^*$ a TN-poset?''
+The answer is yes. Their Lemma~3.6 counts endpoints of rising chains one
+starting rank at a time. To control minors we put all starting and ending
+ranks in a single network. The entry height in each column counts the distinct
+next labels that would cause a descent.
+
+Br\"and\'en and Saud Maia Leite prove dual total nonnegativity for
+Dowling lattices \cite[Theorem~4.1]{chains}. Their Conjecture~4.3 concerns
+all upper combinatorially uniform geometric lattices. Here the hypothesis
+is a labeling condition on a bounded graded poset.
+One application concerns zeros of polynomials.
+Br\"and\'en and Vecchi \cite[Theorem~6.1]{BV} use total nonnegativity in
+either orientation to deduce real-rootedness of Chow polynomials.
+
+Let $P$ be a finite bounded graded poset of rank $n$, with rank function
+$\rho$ starting at zero. Write $x\lessdot y$ when $y$ covers $x$.
+We use EL-labelings \cite{B,BW} with the weak convention of
+\cite[Definition~2.1 and footnote~3]{CFL}. Such a labeling assigns labels from a totally
+ordered set to the covers. In each interval there is a unique saturated
+chain between its endpoints with weakly increasing labels, and its label
+word is lexicographically least.
+
+At $x$ of rank $r$, list the distinct outgoing labels in increasing order.
+A cover $x\lessdot y$ has index $i$ if it carries the $i$th label.
+The width $\omega_r(i)$ counts covers of index $i$ at $x$. The descent
+count $d_r(i)$ counts the \emph{distinct} outgoing labels at $y$ strictly
+smaller than the label on $x\lessdot y$. We require both counts to depend only on $r,i$,
+with absent widths set to zero.
+Thus the list length $\ell_r$ is common to the rank, and $\ell_n=0$.
+A poset is \emph{UMEL-shellable} if it admits such an EL-labeling with each
+$d_r$ weakly increasing on $1,\ldots,\ell_r$
+\cite[Definitions~3.1, 3.2 and 3.7]{CFL}.
+
+Lower rank uniformity means that the number of rank-$j$ elements below
+or equal to a rank-$i$ element depends only on $i,j$. These numbers form
+the lower Whitney matrix, indexed by increasing ranks. A lower rank-uniform poset is a \emph{TN-poset} if
+all minors of this matrix are nonnegative
+\cite[Definitions~5.1 and 5.4]{BL}.
+
+\newpage
+\section{One network for all intervals of ranks}
+\begin{theorem}\label{thm:main}
+Let $P$ be a finite bounded graded UMEL-shellable poset of rank $n$ with
+rank function $\rho$ normalized at zero. Its order dual $P^*$, ranked by
+$n-\rho$, is lower rank uniform. For $0\le i,j\le n$, let $B_{ij}$ count the rank-$j$ elements below or
+equal to any fixed rank-$i$ element in $P^*$. Every minor of $B$ with rows
+and columns in increasing order is nonnegative.
+\end{theorem}
+
+\begin{proof}
+Fix a witnessing labeling. In column $r$, for $0\le r\le n$, put vertices
+$(r,h)$ at integer heights $0\le h\le\ell_r$. Join successive heights
+upward with weight one. For $r<n$ and $1\le i\le\ell_r$ add the edge
+\[
+ (r,i-1)\longrightarrow (r+1,d_r(i))
+ \qquad\text{of weight }\omega_r(i).
+\]
+Its endpoint exists since $0\le d_r(i)\le\ell_{r+1}$. Each edge increases
+the pair (column, height) lexicographically. Let $A_{ab}$ be the sum of
+products of edge weights over paths from $S_a=(a,0)$ to $T_b=(b,\ell_b)$.
+
+\smallskip\noindent\emph{Entries.}
+For any $x$ of rank $a$ we claim
+\begin{equation}\label{entries}
+ A_{ab}=\#\{y\in P:x\le y,\ \rho(y)=b\}.
+\end{equation}
+Both sides vanish for $a>b$ and equal one for $a=b$, with the empty path
+allowed. For $a<b$, record the indices of the successive covers of a
+saturated chain from $x$ to rank $b$. After index $i$ at rank $r$,
+precisely the first $d_r(i)$ indices at the new element cause a descent.
+Thus the next index $j$ is allowed exactly when
+$j>d_r(i)$, or equivalently $j-1\ge d_r(i)$. This is exactly the condition
+for reaching its departure height by upward steps. Compare \cite[p.~21, before (2)]{CFL}. The vertical segments,
+including the final climb to $T_b$, are forced by the index sequence.
+At each step every partial chain has $\omega_r(i)$ extensions of the
+specified admissible index. Multiplication gives the path weight, so the
+path sum counts rising chains. Each possible endpoint contributes exactly
+one by the EL condition, as in \cite[Lemma~3.6, pp.~18--19]{CFL}. This proves \eqref{entries}.
+
+\smallskip\noindent\emph{Order of disjoint paths.}
+A path visits an integer interval of heights in each column it meets.
+When vertex-disjoint paths start at $S_a$ and $S_b$ with $a<b$, the path from $S_a$
+lies strictly above the other throughout the overlap. Indeed the path from $S_b$
+starts at height zero. If the earlier path is above in a column and
+both continue, its departure height is larger. Monotonicity of $d_r$
+puts its next entry height at least as high as the other's. Equality gives
+a common vertex, and disjoint vertical intervals therefore retain their order.
+In particular paths $S_a\to T_d$ and $S_b\to T_c$ with $a<b\le c<d$
+must meet, since the latter reaches the top of column $c$.
+
+\smallskip\noindent\emph{Minors.}
+Apply the Lindstr\"om--Gessel--Viennot argument \cite{L,GV}.
+For increasing lists of starting and ending ranks of equal length, expand
+the determinant of the corresponding submatrix of $A$. Each path family
+has the sign of its endpoint permutation. At the lexicographically first
+shared vertex, exchange the tails of the two paths of smallest source ranks
+through it. All edges increase the vertex order, so no earlier intersection can appear.
+The same two paths are chosen again, giving an involution that preserves
+weight and reverses sign. Among disjoint families
+an inversion is impossible by the preceding paragraph. Thus the determinant
+is the weight sum of disjoint families in the prescribed order.
+
+By \eqref{entries}, the lower Whitney matrix of $P^*$ is well defined and has
+entries $B_{ij}=A_{n-i,n-j}$. Indeed, going down in $P^*$ means going
+up in $P$, and dual rank $j$ corresponds to rank $n-j$. For a minor of
+order $k$, reversing the selected rows and columns contributes the sign
+$(-1)^{k(k-1)/2}$ twice. The product is one. This also covers
+rank zero and the empty minor, of value one.
+\end{proof}
+
+\smallskip
+The preceding matroid question \cite[Question~8.8]{CFL} specializes the
+same implication to the lattice of flats $P=L(M)$ of a matroid $M$,
+graded by matroid rank. The converse in Question~8.9 concerns the existence
+of a labeling and is separate.
+
+\newpage
+\section{Rank selection and strict positivity}
+\begin{corollary}
+Let $P$ be a finite bounded graded UMEL-shellable poset of rank $n$.
+For any set $R\subseteq\{0,\ldots,n\}$ containing $0,n$, the dual of
+the induced subposet on the ranks in $R$ is a TN-poset. Its lower Whitney
+matrix is the principal submatrix of the dual Whitney matrix of $P$
+on the ranks $\{n-r:r\in R\}$ in increasing order.
+\end{corollary}
+\begin{proof}
+Duality reflects the retained ranks. Renumbering these in order gives
+the new ranks, since each maximal chain passes through all retained ranks.
+The counts between them are unchanged. The result follows from
+Theorem~\ref{thm:main} by rank selection \cite[Lemma~5.8 and Proposition~5.9]{BL}.
+\end{proof}
+This gives a consequence of the labeling sought in \cite[Question~7.3]{CFL}
+without requiring a new labeling on the selected ranks.
+
+\paragraph{A greedy test.}
+Write the minor under consideration as a minor of $A$ with rows
+$a_1<\cdots<a_k$ and columns $b_1<\cdots<b_k$, using the double reversal
+above for a minor of $B$. Every listed label occurs, so all edge weights are
+positive. Thus a minor is positive exactly when a disjoint family exists. If some $a_i>b_i$, the minor is zero. Otherwise
+the following rule succeeds exactly for positive minors.
+
+\noindent Construct the paths $S_{a_i}\to T_{b_i}$ in order $i=k,k-1,\ldots,1$.
+Let $m(t)$ be the greatest height occupied in column $t$ by any path
+already built, or $-1$ if none. Start at height zero. Given entry height
+$h$ in column $r<b_i$, choose the least departure height $u$ satisfying
+\[
+ h\le u<\ell_r,\qquad d_r(u+1)>m(r+1).
+\]
+If there is no choice, the test fails. Otherwise climb to $u$, cross to the next
+column and continue. In column $b_i$ climb to the top.
+
+The source column is free, and the strict inequality keeps each new path
+above all previous paths. Conversely, fix any disjoint family in order.
+Inductively the greatest heights reached by each completed greedy path
+are at most those of its counterpart in that family, column by column.
+Indeed, the new path starts at the same height as its counterpart.
+Whenever its entry is no higher, the counterpart's departure is admissible
+by the order of disjoint paths and the induction bound on $m$.
+The greedy departure is therefore no higher, and monotonicity gives the
+same comparison at the next entry. The two final climbs end at the same
+height. This proves the bound and excludes failure.
+
+\paragraph{Example.} Take rows $0,1$ and columns $1,2$ in rank two.
+The path from $S_1$ departs at height zero. The path from $S_0$ must
+therefore arrive strictly above zero in column one. In the chain of
+three elements with constant label, the only arrival height is zero
+and the minor vanishes. In the Boolean lattice on $\{1,2\}$, label each
+cover by the element added. The two arrival heights are zero and one,
+since adding $2$ first leaves the smaller label $1$. Both labelings are
+UMEL by inspection of their two-step chains. The Boolean minor is
+$2\cdot1-1\cdot1=1$.
+
+\section{The monomials of a minor}
+Keep the graph in Section~2 and replace $\omega_r(i)$ by an independent
+commuting variable $x_{r,i}$. Write $A(x)$ for the resulting path matrix.
+This construction works for arbitrary nonnegative integer heights
+$\ell_0,\ldots,\ell_n$ with $\ell_n=0$ and weakly increasing maps
+$d_r:\{1,\ldots,\ell_r\}\to\{0,\ldots,\ell_{r+1}\}$ for $0\le r<n$.
+For a fixed minor with row set $I$ and column set $J$, put
+$s_r=\mathbf1_{r\in I}$ and $t_r=\mathbf1_{r\in J}$.
+
+\newpage
+For a real array $z=(z_{r,i})$ indexed like $x$, set
+$F_r(h)=\sum_{i=1}^h z_{r,i}$ for $0\le h\le\ell_r$.
+Let $G_0(h)=0$ and, for $r>0$, put
+\[
+ G_r(h)=\sum_{i:\,d_{r-1}(i)\le h}z_{r-1,i}.
+\]
+For $r>0$ this sum is a prefix of the preceding column by monotonicity. Define
+$Q$ by $z\ge0$ and the following constraints in each column $0\le r\le n$.
+\begin{align}
+ F_r(h+1)&\le s_r+G_r(h)\le F_r(h)+1 &&(0\le h<\ell_r),\label{capacity}\\
+ F_r(\ell_r)+t_r&=s_r+G_r(\ell_r). &&\label{top}
+\end{align}
+
+\begin{theorem}\label{support}
+Let $A(x)$ be the path matrix of the rank network with nonnegative
+integer heights $\ell_0,\ldots,\ell_n$ ending in zero, weakly increasing
+landing maps $d_r$ and independent crossing weights $x_{r,i}$.
+For equal-size subsets $I,J$ of $\{0,\ldots,n\}$ in increasing order,
+let $Q$ consist of the nonnegative arrays satisfying
+\eqref{capacity}--\eqref{top} for these sources and sinks. Then
+\[
+ \det A(x)[I,J]=\sum_{z\in Q\ \mathrm{integral}}\prod_{r,i}x_{r,i}^{z_{r,i}}.
+\]
+Each such $z$ is a zero-one array. If the minor is nonzero, $Q$ is
+its Newton polytope, the convex hull of its exponent vectors.
+For every integer $q\ge1$, the
+integer points of $qQ=\{qz:z\in Q\}$ are precisely the sums of $q$
+exponent vectors occurring in this minor, with repetition allowed.
+\end{theorem}
+\begin{proof}
+The cancellation in Section~2 works over the polynomial ring.
+In a disjoint family let $z_{r,i}$ indicate use of the edge
+from $(r,i-1)$ to the next column.
+The number of paths present at height $h$ in column $r$ is
+$s_r+G_r(h)-F_r(h)$, counting all arrivals so far and subtracting
+departures strictly below $h$. Below the top, this number is at most
+one and must cover the departure $z_{r,h+1}$. At the top it equals $t_r$.
+These conditions give \eqref{capacity} and \eqref{top}.
+
+Conversely, scan the vertices in lexicographic order. For integral $z\in Q$,
+the indicated departure is zero or one by \eqref{capacity}. Exactly
+$s_r+G_r(h)-F_r(h)$ paths reach the vertex, including any new source.
+Indeed this holds at height zero, and after the specified departure all
+remaining paths climb one step, where the new arrivals join them.
+Thus there is at most one path at each vertex. At the top it ends
+exactly as prescribed by \eqref{top}. This constructs a unique disjoint
+family, whose matching is increasing by Section~2. Hence each monomial
+occurs once.
+
+For integral $z\in qQ$ use its prefix sums $F$. For each $a=0,\ldots,q-1$
+form a new array by taking successive differences of
+\[
+ F^{(a)}_r(h)=\left\lfloor\frac{F_r(h)+a}{q}\right\rfloor .
+\]
+These prefixes start at zero and are nondecreasing. Every scaled constraint
+is a difference bound $U\le V+qc$ between prefixes (including zero), with
+$c$ integral, or a pair of such bounds for equality. Applying the same
+rounding to both sides preserves the bound with constant $c$.
+Thus each array belongs to $Q$. For every integer $m$, division with
+remainder gives $\sum_{a=0}^{q-1}\lfloor(m+a)/q\rfloor=m$.
+Taking differences recovers $z$ as the sum of the arrays. Conversely,
+adding $q$ feasible arrays gives a point of $qQ$.
+
+Finally let $z\in Q$ be real. By the same difference bounds,
+rounding all prefixes to $\lfloor F_r(h)+\theta\rfloor$ for any common
+$0\le\theta<1$ yields an integral array in $Q$ by differencing.
+The mean of $\lfloor u+\theta\rfloor$ over this interval is $u$ for each
+real $u$. Thus $z$ is the mean of these arrays. Only finitely many
+breakpoints occur, so this is a convex combination. The reverse
+inclusion follows from convexity.
+\end{proof}
+
+\noindent For $q=2$ the decomposition sorts indices into odd and even
+positions as in Sturmfels' sorting operation \cite{Stu}, described by
+Lam and Postnikov \cite[\S\S2.2 and 3.1]{LP}. In general, list index $i$ in column $r$
+exactly $z_{r,i}$ times in increasing order. The $q$ arrays take the
+$q$ residue classes of positions in this list, starting the count anew
+in each column. The prefix bounds explain why these choices agree
+across columns.
+
+\paragraph{The rank-two minor revisited.}
+For the Boolean example in Section~3, write $u=x_{0,1}$, $v=x_{0,2}$
+and $w=x_{1,1}$. Of the two edges from column zero, only the first
+allows a further crossing. Hence
+\[
+ \det\begin{pmatrix}u+v&uw\\1&w\end{pmatrix}=vw.
+\]
+The term $uw$ cancels because the path using $u$ visits $S_1$.
+The surviving family uses the higher arrival and has exponent vector
+$(0,1,1)$ in the order $u,v,w$.
+
+\paragraph{Formal scope.}
+The Lean theorem
+\href{https://github.com/the-omega-institute/trureturing/blob/3a04732b5b9c4585922c4477f266d4da28915f7a/D5/S3/Combinatorics/Poset/UMEL/DualWhitneyTotalNonnegativity.lean}{\texttt{CoronFerroniLi.umel\_dual\_tn}}
+proves Theorem~\ref{thm:main} for the
+\href{https://github.com/the-omega-institute/trureturing/blob/3a04732b5b9c4585922c4477f266d4da28915f7a/D5/S3/Combinatorics/Poset/UMEL/Shellability.lean}{cover-label and integer matrix definitions}.
+It uses \href{https://github.com/the-omega-institute/trureturing/blob/3a04732b5b9c4585922c4477f266d4da28915f7a/D5/S3/Combinatorics/Poset/UMEL/RankGrid.lean}{\texttt{CFL.Grid.det\_network\_nonneg}}
+for the network minors and Per Alexandersson's formalization of the
+\href{https://github.com/the-omega-institute/trureturing/blob/3a04732b5b9c4585922c4477f266d4da28915f7a/D5/S3/Combinatorics/WeightedLGV/Signed.lean}{signed Lindstr\"om--Gessel--Viennot identity}
+for the determinant of a path matrix over a commutative ring.
+
+Corollary~2, the greedy criterion and
+Theorem~\ref{support} have written proofs. For finite examples, \texttt{check.py} and
+\texttt{support.py} compute exact determinants.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{B} A. Bj\"orner, \emph{Shellable and Cohen-Macaulay partially ordered sets},
+Trans. Amer. Math. Soc. 260 (1980), 159--183.
+\href{https://doi.org/10.1090/S0002-9947-1980-0570784-2}{doi:10.1090/S0002-9947-1980-0570784-2}.
+\bibitem{BW} A. Bj\"orner and M. Wachs, \emph{On lexicographically shellable posets},
+Trans. Amer. Math. Soc. 277 (1983), 323--341.
+\href{https://doi.org/10.1090/S0002-9947-1983-0690055-6}{doi:10.1090/S0002-9947-1983-0690055-6}.
+\bibitem{BL} P. Br\"and\'en and L. Saud Maia Leite, \emph{Totally nonnegative matrices, chain enumeration and zeros of polynomials},
+Adv. Math. 487 (2026), 110760.
+\href{https://doi.org/10.1016/j.aim.2025.110760}{doi:10.1016/j.aim.2025.110760}.
+Numbering from \href{https://arxiv.org/abs/2412.06595v3}{arXiv:2412.06595v3}.
+\bibitem{chains} P. Br\"and\'en and L. Saud Maia Leite,
+\emph{On chain polynomials of geometric lattices},
+\href{https://arxiv.org/abs/2508.13810v3}{arXiv:2508.13810v3} (2025).
+\bibitem{BV} P. Br\"and\'en and L. Vecchi,
+\emph{Chow polynomials of totally nonnegative matrices and posets},
+\href{https://arxiv.org/abs/2509.17852v3}{arXiv:2509.17852v3} (2025).
+\bibitem{CFL} B. Coron, L. Ferroni and S. Li,
+\emph{Chow polynomials of rank-uniform labeled posets},
+\href{https://arxiv.org/abs/2511.13819v2}{arXiv:2511.13819v2} (2025).
+\bibitem{GV} I. Gessel and G. Viennot, \emph{Binomial determinants, paths, and hook length formulae},
+Adv. Math. 58 (1985), 300--321.
+\href{https://doi.org/10.1016/0001-8708(85)90121-5}{doi:10.1016/0001-8708(85)90121-5}.
+\bibitem{LP} T. Lam and A. Postnikov, \emph{Alcoved Polytopes, I},
+Discrete Comput. Geom. 38 (2007), 453--478.
+\href{https://doi.org/10.1007/s00454-006-1294-3}{doi:10.1007/s00454-006-1294-3}.
+Numbering from
+\href{https://arxiv.org/abs/math/0501246v2}{arXiv:math/0501246v2}.
+\bibitem{L} B. Lindstr\"om, \emph{On the Vector Representations of Induced Matroids},
+Bull. London Math. Soc. 5 (1973), 85--90.
+\href{https://doi.org/10.1112/blms/5.1.85}{doi:10.1112/blms/5.1.85}.
+\bibitem{Stu} B. Sturmfels, \emph{Gr\"obner Bases and Convex Polytopes},
+University Lecture Series 8, Amer. Math. Soc., Providence, RI (1995).
+\href{https://doi.org/10.1090/ulect/008}{doi:10.1090/ulect/008}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

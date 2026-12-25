@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 82624,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "0f10a3a5d28575498fb9f1a8e3d1d066fc4f62004479eb6ece03e18b6032e5c0",
+      "sha256": "0f10a3a5d28575498fb9f1a8e3d1d066fc4f62004479eb6ece03e18b6032e5c0"
+    },
+    "source": {
+      "bytes": 12151,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "d6eb5e6f031005f7aba5f85ce45db17925ec4938963770b988f4c3925dd8f3ee",
+      "sha256": "d6eb5e6f031005f7aba5f85ce45db17925ec4938963770b988f4c3925dd8f3ee"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We answer the first part of Coron, Ferroni and Li’s Question 8.9 (arXiv:2511.13819v2, §8.2, p. 41) affirmatively by representing the dual Whitney matrix of a finite bounded graded UMEL-shellable poset by weighted paths. Monotone descent counts force paths with reversed endpoints to meet, so every minor is nonnegative. A greedy rule detects the positive minors. With a separate variable for each rank and label index, every minor has coefficients in {0,1}. Prefix sums describe the Newton polytope of each nonzero minor. For every positive integer q, each integer point of the q-fold dilation is a sum of q exponent vectors.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "3a04732b5b9c4585922c4477f266d4da28915f7a",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/3a04732b5b9c4585922c4477f266d4da28915f7a/D5/S3/Combinatorics/Poset/UMEL/DualWhitneyTotalNonnegativity.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 82624,
+      "sha256": "0f10a3a5d28575498fb9f1a8e3d1d066fc4f62004479eb6ece03e18b6032e5c0",
+      "url": "/api/v1/collected-papers/dual-whitney-umel/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-24T21:16:02.711606279Z",
+    "record": "dual-whitney-umel",
+    "repository_name": "10.5281-zenodo.25613134-total-nonnegativity-for-duals-of-umel-shellable-posets-an-answer-to-the",
+    "source": {
+      "bytes": 12151,
+      "sha256": "d6eb5e6f031005f7aba5f85ce45db17925ec4938963770b988f4c3925dd8f3ee",
+      "url": "/api/v1/collected-papers/dual-whitney-umel/files/source?version=1"
+    },
+    "title": "Total nonnegativity for duals of UMEL-shellable posets — An answer to the question of Coron, Ferroni and Li",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-24T21:16:02.711606279Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "dual-whitney-umel"
+  }
+}

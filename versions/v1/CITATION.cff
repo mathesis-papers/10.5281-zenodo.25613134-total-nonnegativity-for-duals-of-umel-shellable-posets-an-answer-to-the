@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Total nonnegativity for duals of UMEL-shellable posets — An answer to the question of Coron, Ferroni and Li"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-24"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/dual-whitney-umel?version=1"
+license: "CC-BY-4.0"

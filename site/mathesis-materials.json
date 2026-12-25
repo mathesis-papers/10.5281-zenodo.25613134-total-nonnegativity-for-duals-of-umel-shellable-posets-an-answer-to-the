@@ -1,0 +1,14 @@
+{
+  "doi": null,
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25613134-total-nonnegativity-for-duals-of-umel-shellable-posets-an-answer-to-the/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25613134-total-nonnegativity-for-duals-of-umel-shellable-posets-an-answer-to-the/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25613134-total-nonnegativity-for-duals-of-umel-shellable-posets-an-answer-to-the",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25613134-total-nonnegativity-for-duals-of-umel-shellable-posets-an-answer-to-the/",
+  "slides": [],
+  "version": 1,
+  "visualizations": [],
+  "work": "dual-whitney-umel"
+}
